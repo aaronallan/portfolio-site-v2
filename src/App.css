@@ -1,147 +1,179 @@
-/* Layout */
-.page {
-  display: flex;
-  min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: #222;
-  background: #fff;
-}
-
-.sidebar {
-  position: sticky;
-  top: 0;
-  width: 280px;
-  min-width: 280px;
-  height: 100vh;
-  padding: 48px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  border-right: 1px solid #eee;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+html,
+body,
+#root,
+.page {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+/* ── Layout ── */
+.page {
+  display: flex;
+  flex-direction: row;
+}
+
+.sidebar {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sidebar-inner {
+  position: fixed;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.right-content {
+  width: 50%;
+  margin-left: 50%;
+  background-color: rgb(244, 244, 244);
+}
+
+/* ── Avatar ── */
+.avatar-container {
+  display: flex;
+  justify-content: center;
+}
+
 .avatar {
-  width: 100px;
-  height: 100px;
+  width: 5em;
+  height: 5em;
   border-radius: 50%;
   object-fit: cover;
 }
 
-.intro {
-  font-size: 14px;
-  line-height: 1.65;
-  color: #444;
-  margin: 0;
-  min-height: 6em;
+/* ── Welcome text ── */
+.welcome-container {
+  width: 80%;
+  padding: 1em;
+  margin: 0 auto;
 }
 
-.nav {
+.welcome-text {
+  text-align: center;
+  font-size: 1.1em;
+  line-height: 1.9em;
+  font-weight: 100;
+  font-family: sans-serif;
+  margin: 0;
+  min-height: 4em;
+}
+
+/* ── Nav ── */
+.connect-container {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
-.nav a {
-  color: #222;
+.connect-container a {
+  font-family: sans-serif;
+  font-weight: 300;
+  text-decoration: none;
+  color: rgb(0, 0, 0);
+}
+
+.connect-container a:hover {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.spacer {
+  margin: 0 8px;
+  font-family: sans-serif;
+  font-weight: 300;
+}
+
+/* ── Product cards ── */
+.product {
+  display: block;
+  padding: 2em 0;
+  background-color: rgb(244, 244, 244);
+}
+
+.product:first-child {
+  padding-top: 4em;
+}
+
+.product:last-child {
+  padding-bottom: 4em;
+}
+
+.product-inner {
+  position: relative;
+  border-radius: 10px;
+  width: 320px;
+  max-width: 94%;
+  margin: 0 auto;
+  height: 400px;
+  background: linear-gradient(90deg, rgba(49, 84, 200, 1) 0%, rgba(49, 122, 194, 1) 100%);
+  overflow: hidden;
+}
+
+.product-image {
+  position: relative;
+  display: block;
+  width: 80%;
+  top: 1em;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  width: 100%;
+  background: rgb(255, 255, 255);
+  padding: 1rem;
+  bottom: 0;
+}
+
+.product-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 300;
+  font-family: sans-serif;
+  margin: 0;
+}
+
+.product-link {
+  color: rgb(49, 84, 200);
   text-decoration: none;
 }
 
-.nav a:hover {
-  text-decoration: underline;
-}
-
-.nav-sep {
-  color: #bbb;
-}
-
-/* Projects */
-.projects {
-  flex: 1;
-  padding: 48px 48px 80px;
-}
-
-.projects-heading {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #999;
-  margin: 0 0 32px;
-}
-
-.projects-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-/* ProjectCard */
-.project-card {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-}
-
-.project-card__image {
-  width: 200px;
-  min-width: 200px;
-  height: 140px;
-  object-fit: cover;
-  border-radius: 4px;
-  border: 1px solid #eee;
-}
-
-.project-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.project-card__title {
-  font-size: 15px;
-  font-weight: 600;
-  margin: 0;
-}
-
-.project-card__description {
-  font-size: 13px;
-  color: #666;
-  margin: 0;
-}
-
-.project-card__stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  list-style: none;
-  padding: 0;
-  margin: 4px 0 0;
-}
-
-.project-card__tag {
-  font-size: 11px;
-  font-weight: 500;
-  padding: 2px 8px;
-  border-radius: 12px;
-  background: #f2f2f2;
+.product-description {
+  font-size: 0.85rem;
+  font-family: sans-serif;
+  font-weight: 300;
+  margin: 0.25rem 0 0;
   color: #555;
 }
 
-.project-card__link {
-  font-size: 12px;
-  color: #222;
-  text-decoration: none;
-  margin-top: 4px;
-  align-self: flex-start;
+.product-tech {
+  font-size: 0.8rem;
+  font-family: sans-serif;
+  font-weight: 300;
+  margin: 0.5rem 0 0;
+  color: #333;
 }
 
-.project-card__link:hover {
-  text-decoration: underline;
-}
-
-/* TypedText cursor */
+/* ── TypedText cursor ── */
 .typed-cursor {
   display: inline-block;
   animation: blink 0.8s step-end infinite;
@@ -154,32 +186,24 @@
   50% { opacity: 0; }
 }
 
-/* Responsive */
-@media (max-width: 640px) {
+/* ── Responsive ── */
+@media (max-width: 830px) {
   .page {
     flex-direction: column;
   }
 
   .sidebar {
+    width: 100%;
+  }
+
+  .sidebar-inner {
     position: static;
     width: 100%;
-    height: auto;
-    border-right: none;
-    border-bottom: 1px solid #eee;
-    padding: 32px 24px;
+    padding: 2em 0;
   }
 
-  .projects {
-    padding: 32px 24px 64px;
-  }
-
-  .project-card {
-    flex-direction: column;
-  }
-
-  .project-card__image {
+  .right-content {
     width: 100%;
-    min-width: unset;
-    height: 180px;
+    margin-left: 0;
   }
 }

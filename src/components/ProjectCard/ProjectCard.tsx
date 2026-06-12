@@ -1,7 +1,7 @@
 interface ProjectCardProps {
   title: string;
-  description: string;
   techStack: string[];
+  description?: string;
   href?: string;
   imageSrc?: string;
   imageAlt?: string;
@@ -9,30 +9,34 @@ interface ProjectCardProps {
 
 export default function ProjectCard({
   title,
-  description,
   techStack,
+  description,
   href,
   imageSrc,
   imageAlt,
 }: ProjectCardProps) {
   return (
-    <div className="project-card">
-      {imageSrc && <img src={imageSrc} alt={imageAlt} className="project-card__image" />}
-      <div className="project-card__body">
-        <h3 className="project-card__title">{title}</h3>
-        <p className="project-card__description">{description}</p>
-        <ul className="project-card__stack">
-          {techStack.map((tech) => (
-            <li key={tech} className="project-card__tag">
-              {tech}
-            </li>
-          ))}
-        </ul>
-        {href && (
-          <a href={href} target="_blank" rel="noopener noreferrer" className="project-card__link">
-            View project
-          </a>
+    <div className="product">
+      <div className="product-inner">
+        {imageSrc && (
+          <img src={imageSrc} alt={imageAlt ?? title} className="product-image" />
         )}
+        <div className="product-info">
+          <h3 className="product-title">
+            <span>{title}</span>
+            {href && (
+              <a href={href} target="_blank" rel="noopener noreferrer" className="product-link">
+                ℹ️
+              </a>
+            )}
+          </h3>
+          {description && (
+            <p data-testid="project-description" className="product-description">
+              {description}
+            </p>
+          )}
+          <p className="product-tech">{techStack.join(', ')}</p>
+        </div>
       </div>
     </div>
   );

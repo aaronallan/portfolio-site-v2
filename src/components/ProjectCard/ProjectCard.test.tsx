@@ -3,7 +3,6 @@ import ProjectCard from './ProjectCard';
 
 const baseProps = {
   title: 'HomeTurf',
-  description: 'Real-time sports social app',
   techStack: ['React Native', 'PusherJS', 'Firebase'],
 };
 
@@ -13,16 +12,19 @@ describe('ProjectCard', () => {
     expect(screen.getByText('HomeTurf')).toBeInTheDocument();
   });
 
-  it('renders the description', () => {
+  it('renders tech stack as comma-separated text', () => {
     render(<ProjectCard {...baseProps} />);
+    expect(screen.getByText('React Native, PusherJS, Firebase')).toBeInTheDocument();
+  });
+
+  it('renders an optional description when provided', () => {
+    render(<ProjectCard {...baseProps} description="Real-time sports social app" />);
     expect(screen.getByText('Real-time sports social app')).toBeInTheDocument();
   });
 
-  it('renders each tech stack tag', () => {
+  it('does not render a description element when omitted', () => {
     render(<ProjectCard {...baseProps} />);
-    expect(screen.getByText('React Native')).toBeInTheDocument();
-    expect(screen.getByText('PusherJS')).toBeInTheDocument();
-    expect(screen.getByText('Firebase')).toBeInTheDocument();
+    expect(screen.queryByTestId('project-description')).not.toBeInTheDocument();
   });
 
   it('renders an external link when href is provided', () => {
@@ -39,9 +41,9 @@ describe('ProjectCard', () => {
   });
 
   it('renders a project image when imageSrc is provided', () => {
-    render(<ProjectCard {...baseProps} imageSrc="/hometurf.png" imageAlt="HomeTurf screenshot" />);
+    render(<ProjectCard {...baseProps} imageSrc="/images/ht.png" imageAlt="HomeTurf screenshot" />);
     const img = screen.getByRole('img');
-    expect(img).toHaveAttribute('src', '/hometurf.png');
+    expect(img).toHaveAttribute('src', '/images/ht.png');
     expect(img).toHaveAttribute('alt', 'HomeTurf screenshot');
   });
 
